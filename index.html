@@ -11,7 +11,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font:300 18px/1.6 Outfit,sans-serif;overflow-x:hidden}
-body.desktop-view{min-width:1024px;overflow-x:auto}
 h1,h2,h3,.sg{font-family:'Space Grotesk',sans-serif;font-weight:700}
 #stars{position:fixed;inset:0;z-index:-1}
 .glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.28}
@@ -105,7 +104,6 @@ textarea{height:170px;resize:none}
 .pf a{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--ln);border-radius:20px;padding:22px;color:var(--tx);text-decoration:none;background:rgba(28,31,58,.8);font:600 20px Outfit}
 .pf a:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(185,141,95,.3)}
 input[type=range]{padding:0;height:8px;width:170px;accent-color:var(--gold)}
-#viewMode{display:none}
 .mod{position:fixed;inset:0;background:rgba(10,11,24,.88);z-index:80;display:none;overflow:auto;padding:90px 5vw 130px}
 .mod.on{display:block}
 .mod .in{max-width:1100px;margin:auto;background:var(--card);border:1px solid var(--ln);border-radius:30px;padding:36px;position:relative;z-index:2}
@@ -135,19 +133,8 @@ html.owner-session .owner-entry{display:none!important}
 #menu.on{display:block}#menu a,#menu button{display:block;width:100%;text-align:left;padding:12px 16px;color:var(--tx);text-decoration:none;background:none;border:0;font:600 18px Outfit;cursor:pointer;border-radius:10px}
 #menu a:hover,#menu button:hover{background:#2a2c4c}
 .ch{height:260px;overflow:auto;margin:16px 0}.ch p{margin:8px 0;padding:10px 14px;border-radius:14px;background:#24274a}.ch p.u{background:#3a3050;text-align:right}
-@media(max-width:860px){.hero,.two,.grid,.pf{grid-template-columns:1fr}header b{display:none}.ib,.add{height:48px;width:48px;padding:0;font-size:0}.add:before{content:"+";font-size:24px}#mute{font-size:20px}#viewMode{display:inline-grid;width:42px;font-size:11px;letter-spacing:-.03em}.hero p{font-size:20px}
- body.desktop-view .hero{grid-template-columns:1.1fr .9fr}
- body.desktop-view .two,body.desktop-view .pf{grid-template-columns:1fr 1fr}
- body.desktop-view .grid{grid-template-columns:repeat(2,1fr)}
- body.desktop-view header b{display:block}
- body.desktop-view .ib{height:58px;width:58px;padding:0;font-size:22px}
- body.desktop-view .add{height:58px;width:auto;padding:0 26px;font-size:15px}
- body.desktop-view #viewMode{height:58px;width:58px;font-size:12px}
- body.desktop-view .hero p{font-size:24px}
- body.desktop-view .f2{grid-template-columns:1fr 1fr}
- body.desktop-view .hero2,body.desktop-view .csb,body.desktop-view .addf{padding:44px}
- body.desktop-view .meta{padding:0 44px}
- body.desktop-view .cs-b{left:84px}}
+@media(max-width:860px){.hero,.two,.grid,.pf{grid-template-columns:1fr}header b{display:none}.ib,.add{height:48px;width:48px;padding:0;font-size:0}.add:before{content:"+";font-size:24px}#mute{font-size:20px}.hero p{font-size:20px}
+}
 .in.cs{padding:0;background:#121428;border-radius:30px;overflow:hidden}
 .cs .x{left:18px;right:auto;z-index:6;border-radius:50%;width:52px;height:52px;background:#121428}
 .hero2{min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;position:relative}
@@ -231,7 +218,6 @@ html.owner-session .owner-entry{display:none!important}
  header .logo{width:36px;height:36px;flex:0 0 36px;border-radius:11px;font-size:13px}
  header .ib,header .add{width:36px;height:36px;flex:0 0 36px;padding:0;border-radius:11px}
  header .ib{font-size:18px}
- header #viewMode{width:36px;height:36px;flex-basis:36px;font-size:9px}
  header .add:before{font-size:20px}
  #menu{top:58px;left:8px;right:8px;width:auto;min-width:0;max-height:calc(100vh - 68px);overflow:auto}
  #menu a,#menu button{padding:12px;font-size:16px}
@@ -310,9 +296,8 @@ html.owner-session .owner-entry{display:none!important}
 }
 @media(max-width:360px){
  header{gap:3px}
- header .logo,header .ib,header .add,header #viewMode{width:33px;height:33px;flex-basis:33px}
+ header .logo,header .ib,header .add{width:33px;height:33px;flex-basis:33px}
  header .logo{font-size:12px}
- header #viewMode{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style><script>try{if(sessionStorage.getItem('portfolio-authenticated')==='true')document.documentElement.classList.add('owner-session')}catch(e){}</script></head><body>
@@ -321,7 +306,6 @@ html.owner-session .owner-entry{display:none!important}
 <header>
  <div class="logo sg">SS</div><b>Santhosh Saravanan</b>
  <button class="ib" id="mute" type="button" title="Play portfolio vibe" aria-label="Play portfolio vibe">♫</button>
- <button class="ib" id="viewMode" type="button" title="Switch to desktop view" aria-label="Switch to desktop view">PC</button>
  <button class="ib" id="mode" title="Theme">☾</button>
  <button class="add owner-only" onclick="openAdd()">+ ADD PROJECT</button>
  <button class="ib owner-only" onclick="openInbox()" title="Owner inbox">✉</button>
@@ -389,7 +373,7 @@ html.owner-session .owner-entry{display:none!important}
   <div class="box"><label>NAME</label><input id="cn" placeholder="Your name"><label>EMAIL</label><input id="ce" type="email" placeholder="you@studio.com"><label>MESSAGE</label><textarea id="cm" placeholder="Tell me about the project..."></textarea>
    <button class="btn" style="width:100%;margin-top:24px" id="send">➤ Send Message</button>
    <p class="owner-only" style="text-align:right;margin-top:18px"><a href="#" onclick="openInbox();return false" style="color:var(--mu);letter-spacing:.1em;font-size:15px">OPEN INBOX</a></p></div>
-  <div><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h3 style="font-size:28px">✉ Direct line</h3><button class="btn o owner-only" style="padding:8px 14px;font-size:14px" onclick="editContactEmail()">✎ Edit Email</button></div><p style="color:var(--gold);font-size:24px;margin:18px 0" id="mail">santhosh.saravanan@example.com</p><button class="btn o" style="padding:10px 22px;font-size:16px" onclick="copyMail()">Copy</button><p style="color:var(--mu);margin-top:20px">⌖ Available worldwide · Remote collaborations welcome</p></div>
+  <div><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h3 style="font-size:28px">✉ Direct line</h3><button class="btn o owner-only" style="padding:8px 14px;font-size:14px" onclick="editContactEmail()">✎ Edit Email</button></div><p style="color:var(--gold);font-size:24px;margin:18px 0" id="mail">genzzyeffx29@gmail.com</p><button class="btn o" style="padding:10px 22px;font-size:16px" onclick="copyMail()">Copy</button><p style="color:var(--mu);margin-top:20px">⌖ Available worldwide · Remote collaborations welcome</p></div>
    <h3 style="font-size:32px;margin:40px 0 18px">Digital Profiles</h3>
    <div class="pf">
     <a href="https://www.linkedin.com/in/santhosh-saravanan-6446b5434/" target="_blank" rel="noopener">in  LinkedIn <span>↗</span></a>
@@ -421,7 +405,15 @@ const PHOTO_BUCKET = 'photo';
 const VIDEO_BUCKET = 'video';
 const PROFILE_PHOTO_KEY='profilePhotoUrl';
 const LEGACY_PROFILE_PHOTO_KEY='profilePhotoPath';
+const PORTFOLIO_SETTINGS_KEY='portfolioSettings';
+const CONTACT_EMAIL_KEY='contactEmail';
 const PROFILE_PHOTO_RECORD_ID='00000000-0000-4000-8000-000000000001';
+const RETIRED_SUBCATEGORIES={
+ water:['wave studies','liquid manipulations','liquid manipulation','3d design pop-out','3d design-pop out','3d design art'],
+ oil:['landscape oil effects','canvas texture grading','canvas texture painting']
+};
+function normalizeSubcategoryName(name){return String(name==null?'':name).trim().replace(/\s+/g,' ').toLowerCase()}
+function isRetiredSubcategory(categoryId,name){return (RETIRED_SUBCATEGORIES[categoryId]||[]).includes(normalizeSubcategoryName(name))}
 
 let supabaseClient=null;
 if(SUPABASE_CONFIGURED&&window.supabase){
@@ -466,6 +458,60 @@ async function readPublishedProfilePhotoRecord(){
  const {data,error}=await supabaseClient.from('portfolio_projects').select('data').eq('id',PROFILE_PHOTO_RECORD_ID).maybeSingle();
  if(error)throw new Error(`Could not read the published profile photo record: ${error.message}`);
  return data&&data.data&&typeof data.data==='object'&&!Array.isArray(data.data)?data.data:{}
+}
+function sanitizeSubcategorySettings(value){
+ const settings=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+ const source=settings.userSubcategories&&typeof settings.userSubcategories==='object'&&!Array.isArray(settings.userSubcategories)?settings.userSubcategories:{};
+ const userSubcategories={};
+ Object.entries(source).forEach(([category,names])=>{
+  if(!Array.isArray(names))return;
+  userSubcategories[category]=[...new Set(names.filter(name=>typeof name==='string').map(name=>name.trim()).filter(name=>name&&!isRetiredSubcategory(category,name)))]
+ });
+ const hiddenSubs=Array.isArray(settings.hiddenSubs)?[...new Set(settings.hiddenSubs.filter(name=>typeof name==='string').map(name=>name.trim()).filter(Boolean))]:[];
+ return {userSubcategories,hiddenSubs}
+}
+function browserSubcategorySettings(){
+ return sanitizeSubcategorySettings({userSubcategories:store.get('userSubcategories',{}),hiddenSubs:store.get('hiddenSubs',[])})
+}
+let sharedContactEmail=null,sharedSubcategorySettings=null,sharedSubcategorySettingsReady=false;
+async function loadSupabasePortfolioSettings(){
+ const record=await readPublishedProfilePhotoRecord(),saved=record[PORTFOLIO_SETTINGS_KEY];
+ const email=record[CONTACT_EMAIL_KEY];
+ sharedContactEmail=typeof email==='string'&&email.trim()?email.trim():null;
+ sharedSubcategorySettings=saved&&typeof saved==='object'&&!Array.isArray(saved)?sanitizeSubcategorySettings(saved):browserSubcategorySettings();
+ sharedSubcategorySettingsReady=true
+}
+async function persistSubcategorySettings(value){
+ const settings=sanitizeSubcategorySettings(value);
+ if(SUPABASE_CONFIGURED){
+  if(!sharedSubcategorySettingsReady)throw new Error('Shared subcategory settings could not be loaded. Reload the page before changing subcategories.');
+  if(!supabaseClient)throw new Error('Supabase is unavailable. Check the project URL and public anon key.');
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user)throw new Error('Sign in to the Supabase owner account before changing subcategories.');
+  const record=await readPublishedProfilePhotoRecord();
+  const nextRecord={...record,[PORTFOLIO_SETTINGS_KEY]:settings};
+  const {error}=await supabaseClient.from('portfolio_projects').upsert({id:PROFILE_PHOTO_RECORD_ID,data:nextRecord,media_path:null});
+  if(error)throw new Error(`Could not publish subcategory changes: ${error.message}`)
+ }
+ sharedSubcategorySettings=settings;
+ sharedSubcategorySettingsReady=true;
+ store.set('userSubcategories',settings.userSubcategories);
+ store.set('hiddenSubs',settings.hiddenSubs);
+ return settings
+}
+async function persistPublishedContactEmail(value){
+ const email=String(value||'').trim();
+ if(!SUPABASE_CONFIGURED)throw new Error('A Supabase connection is required to publish the direct-line email to all visitors.');
+ if(!supabaseClient)throw new Error('Supabase is unavailable. Check the project URL and public anon key.');
+ const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+ if(userError||!userData.user)throw new Error('Sign in to the Supabase owner account before changing the direct-line email.');
+ const record=await readPublishedProfilePhotoRecord();
+ const nextRecord={...record,[CONTACT_EMAIL_KEY]:email};
+ const {error}=await supabaseClient.from('portfolio_projects').upsert({id:PROFILE_PHOTO_RECORD_ID,data:nextRecord,media_path:null});
+ if(error)throw new Error(`Could not publish the direct-line email: ${error.message}`);
+ sharedContactEmail=email;
+ store.set('contactEmail',email);
+ return email
 }
 async function loadPublishedProfilePhoto(){
  if(!supabaseClient)return null;
@@ -593,7 +639,7 @@ async function saveSupabaseWorks(value){
  if(!supabaseClient||!supabaseWorksReady)throw new Error('Supabase projects are not ready. Check the connection and reload the page.');
  const {data:userResult,error:userError}=await supabaseClient.auth.getUser();
  if(userError||!userResult.user)throw new Error('Sign in to the Supabase owner account before saving projects.');
- const {data:existingRows,error:readError}=await supabaseClient.from('portfolio_projects').select('id,media_path');
+ const {data:existingRows,error:readError}=await supabaseClient.from('portfolio_projects').select('id,media_path,data');
  if(readError)throw new Error(`Could not check saved projects: ${readError.message}`);
  const saved=[];
  for(const original of value){
@@ -602,8 +648,7 @@ async function saveSupabaseWorks(value){
   if(project.mediaPendingUpload===true&&project.mediaBlob instanceof Blob){
    const extension=project.mediaBlob.type.split('/')[1]||'bin';
    mediaPath=`${userResult.user.id}/${project.id}/${makeProjectId()}.${extension.replace(/[^a-z0-9]/gi,'')}`;
-   const {error:uploadError}=await supabaseClient.storage.from( project.mediaType === 'video' ? VIDEO_BUCKET : PHOTO_BUCKET).upload
-   
+   const {error:uploadError}=await supabaseClient.storage.from(project.mediaType==='video'?VIDEO_BUCKET:PHOTO_BUCKET).upload(mediaPath,project.mediaBlob,{cacheControl:'31536000',contentType:project.mediaBlob.type||'application/octet-stream',upsert:false});
    if(uploadError)throw new Error(`Could not upload project media: ${uploadError.message}`);
    newlyUploadedPath=mediaPath;
    const url=publicMediaUrl(project.mediaType === 'video' ? VIDEO_BUCKET : PHOTO_BUCKET,mediaPath);
@@ -638,22 +683,28 @@ async function saveSupabaseWorks(value){
   if(deleteError)throw new Error(`Could not remove deleted projects: ${deleteError.message}`)
  }
  const savedPathById=new Map(saved.map(project=>[project.id,project.mediaPath]));
- const obsoletePaths=(existingRows||[]).filter(row=>row.media_path&&savedPathById.get(row.id)!==row.media_path).map(row=>row.media_path);
- if(obsoletePaths.length){
-// photo + video rendu bucket layum delete pannu
-for(const bucket of [PHOTO_BUCKET, VIDEO_BUCKET]){
-  const {error:cleanupError}=await supabaseClient.storage.from(bucket).remove(obsoletePaths);
-  if(cleanupError) console.error('Cleanup failed in', bucket, cleanupError);
-}
-  if(cleanupError)console.error('Projects were saved, but some replaced media could not be removed from Supabase Storage.',cleanupError)
+ const obsoleteRows=(existingRows||[]).filter(row=>row.media_path&&savedPathById.get(row.id)!==row.media_path);
+ const obsoleteByBucket={[PHOTO_BUCKET]:[],[VIDEO_BUCKET]:[]};
+ obsoleteRows.forEach(row=>obsoleteByBucket[row.data&&row.data.mediaType==='video'?VIDEO_BUCKET:PHOTO_BUCKET].push(row.media_path));
+ const cleanupProblems=[];
+ for(const bucket of [PHOTO_BUCKET,VIDEO_BUCKET]){
+  const paths=obsoleteByBucket[bucket];
+  if(!paths.length)continue;
+  try{
+   const {error:cleanupError}=await supabaseClient.storage.from(bucket).remove(paths);
+   if(cleanupError){console.error(`Could not clean up deleted project media in ${bucket}.`,cleanupError);cleanupProblems.push(bucket)}
+  }catch(error){console.error(`Could not clean up deleted project media in ${bucket}.`,error);cleanupProblems.push(bucket)}
  }
+ if(cleanupProblems.length)lastWorkSaveNotice=`Projects were deleted from the public gallery, but media cleanup failed in ${[...new Set(cleanupProblems)].join(' and ')} Storage.`;
  mem.works=saved;
  return saved
 }
 const worksReady=(async()=>{
  try{
   if(SUPABASE_CONFIGURED){
-   mem.works=await loadSupabaseWorks();supabaseWorksReady=true
+   mem.works=await loadSupabaseWorks();supabaseWorksReady=true;
+   try{await loadSupabasePortfolioSettings()}
+   catch(error){console.error('Could not load shared portfolio settings.',error);sharedSubcategorySettings=browserSubcategorySettings();toast('Could not load shared portfolio settings from Supabase. Reload to try again.')}
   }else{
    const saved=await readWorksFromDb();
    if(Array.isArray(saved)){
@@ -666,6 +717,7 @@ const worksReady=(async()=>{
     const current=store.get('works',[]);
     await writeWorksToDb(Array.isArray(current)?current:[]);worksDbReady=true
    }
+   sharedSubcategorySettings=browserSubcategorySettings();sharedSubcategorySettingsReady=true
   }
  }catch(error){
   console.error('Could not initialize persistent project storage.',error);
@@ -678,36 +730,25 @@ const worksReady=(async()=>{
   }
   else toast('Persistent backup unavailable; projects are using browser storage')
  }
+ if(!sharedSubcategorySettings){sharedSubcategorySettings=browserSubcategorySettings();sharedSubcategorySettingsReady=!SUPABASE_CONFIGURED}
  worksReadyResolved=true
 })();
-worksReady.then(()=>{buildGrid();refresh()});
+worksReady.then(()=>{
+ if(sharedContactEmail){$('#mail').textContent=sharedContactEmail;store.set('contactEmail',sharedContactEmail)}
+ buildGrid();refresh()
+});
 async function saveWorks(value){
  await worksReady;
  lastWorkSaveNotice='';
  if(SUPABASE_CONFIGURED){
-  let browserValue=value.map(item=>({...item}));
-  try{
-   const backup=await readWorksFromDb();
-   if(Array.isArray(backup))browserValue=attachBrowserMedia(browserValue,backup)
-  }catch(error){console.error('Could not read the previous browser project backup.',error)}
-  let browserError=null;
-  try{await writeWorksToDb(browserValue)}catch(error){browserError=error;console.error('Could not save the browser project backup.',error)}
-  if(supabaseClient&&supabaseWorksReady){
-   try{
-    const saved=await saveSupabaseWorks(browserValue);
-    try{await writeWorksToDb(saved);browserError=null}catch(error){browserError=error;console.error('Could not update the browser project backup after cloud save.',error)}
-    if(browserError)lastWorkSaveNotice='Published to Supabase, but the browser backup could not be saved.';
-    return
-   }catch(error){
-    if(browserError)throw new Error(`Could not save to Supabase (${error.message}) or browser storage (${browserError.message}).`);
-    mem.works=hydrateWorkMedia(browserValue);
-    lastWorkSaveNotice=`Saved only in this browser; Supabase did not confirm the save. Visitors may not see it. ${error.message}`;
-    return
-   }
-  }
-  if(browserError)throw new Error(`Supabase is unavailable and the browser backup failed: ${browserError.message}`);
-  mem.works=hydrateWorkMedia(browserValue);
-  lastWorkSaveNotice='Saved only in this browser; Supabase is unavailable, so visitors may not see it.';
+  if(!supabaseClient||!supabaseWorksReady)throw new Error('Supabase projects are not ready. Check the connection and reload the page.');
+  let browserValue=value.map(item=>({...item})),backup=[];
+  try{const saved=await readWorksFromDb();if(Array.isArray(saved))backup=saved}
+  catch(error){console.error('Could not read the previous browser project backup.',error)}
+  browserValue=attachBrowserMedia(browserValue,backup);
+  const saved=await saveSupabaseWorks(browserValue);
+  try{await writeWorksToDb(saved)}
+  catch(error){console.error('Could not update the browser project backup after cloud save.',error);lastWorkSaveNotice=[lastWorkSaveNotice,'Changes are published to Supabase, but the browser backup could not be updated.'].filter(Boolean).join(' ')}
   return
  }
  const localSafe=value.map(item=>{const copy={...item};delete copy.mediaBlob;if(copy.mediaType=='video')copy.media='';return copy});
@@ -727,8 +768,8 @@ const savedPractice=store.get('creativePractice',null);if(savedPractice&&typeof 
 const G=['linear-gradient(135deg,#3b2f4f,#b98d5f)','linear-gradient(135deg,#1f3a5a,#6e8fb0)','linear-gradient(135deg,#4a2a3a,#c0707a)','linear-gradient(135deg,#2a4a44,#8fb39f)','linear-gradient(135deg,#3a3a5a,#a58bb8)','linear-gradient(135deg,#5a3a1f,#e0a458)'];
 const SK=[
 {id:'photo',n:'Photography',t:'01 · Lens & Light',ic:'◉',d:'Frames, light, and moments captured on camera across portraits, landscapes, and creative setups.',ch:['Devotional','Light Flare','Pro Mode'],r:'Photographer & Grader',it:['Devotional','Light Flare','Pro Mode']},
-{id:'oil',n:'Oil Paint Effect',t:'02 · Paint & Canvas',ic:'✎',d:'Oil paint photo effects — subjects transformed with brush strokes, canvas grain, and rich painterly colour.',ch:['Portrait Oil Effects','Landscape Oil Effects','Canvas Texture Grading'],r:'Digital Oil Paint Artist',it:['Portrait Oil Effects','Landscape Oil Effects','Canvas Texture Grading']},
-{id:'water',n:'Photoshop Skills',t:'03 · Fluid & Motion',ic:'💧',d:'Water splash photo effects — droplets, waves, and liquid motion captured and composited at the perfect instant.',ch:['Water Splash Effects','Wave Studies','Liquid Manipulations','Abstract Art','3D Design Pop-out','Manipulation Art'],r:'Photo Manipulation Artist',it:['Water Splash Effects','Wave Studies','Liquid Manipulations','Abstract Art','3D Design Pop-out','Manipulation Art']},
+{id:'oil',n:'Oil Paint Effect',t:'02 · Paint & Canvas',ic:'✎',d:'Oil paint photo effects — subjects transformed with brush strokes, canvas grain, and rich painterly colour.',ch:['Portrait Oil Effects'],r:'Digital Oil Paint Artist',it:['Portrait Oil Effects']},
+{id:'water',n:'Photoshop Skills',t:'03 · Fluid & Motion',ic:'💧',d:'Water splash photo effects — droplets, waves, and liquid motion captured and composited at the perfect instant.',ch:['Water Splash Effects','Abstract Art','Manipulation Art'],r:'Photo Manipulation Artist',it:['Water Splash Effects','Abstract Art','Manipulation Art']},
 {id:'poster',n:'Posters & Logos',t:'04 · Identity & Campaign',ic:'▤',d:'Campaign posters and identity marks, created both by hand and with AI assistance.',ch:['AI Posters','Manual Posters','Logo Designs'],r:'Poster & Identity Designer',it:['AI Posters','Manual Posters','Logo Designs']},
 {id:'web',n:'Web Developer',t:'05 · Code & Interface',ic:'&lt;/&gt;',d:'Interactive frontend and immersive web experiences, designed in Figma.',ch:['Saxo Wedding & Event Planner','Figma Design'],r:'Back-end Developer',it:['Saxo Wedding and Event Planner (Figma Design)']},
 {id:'portrait',n:'Portrait Artist',t:'06 · Hand & Pencil',ic:'✒',d:'Handmade drawings, paintings and craft.',ch:['Portraits','Sketches','Doodles','Mandala Art','Painting','Cartoons','Pastel Work','Origami Craft'],r:'Portrait Artist',it:['Portraits','Sketches','Doodles','Mandala Art','Painting','Cartoons','Pastel Work','Origami Craft']},
@@ -743,8 +784,6 @@ buildStrip();
 addEventListener('mousemove',e=>{$('#cur').style.left=e.clientX+'px';$('#cur').style.top=e.clientY+'px'});
 $('#mb').onclick=()=>$('#menu').classList.toggle('on');$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('on'));
 $('#mode').onclick=function(){const on=!document.body.style.filter;document.body.style.filter=on?'brightness(1.25)':'';this.textContent=on?'☀':'☾';toast(on?'Bright mode on':'Dark mode on')};
-$('#viewMode').onclick=function(){const desktop=document.body.classList.toggle('desktop-view'),label=desktop?'Switch to mobile view':'Switch to desktop view';this.textContent=desktop?'MOB':'PC';this.title=label;this.setAttribute('aria-label',label)};
-
 /* hero photo */
 const ph=$('#photo');let profilePhoto=null,profileCropper=null,profileCropSource='';
 ph.setAttribute('role','img');ph.setAttribute('aria-label','Profile photo');ph.setAttribute('aria-busy','true');
@@ -827,10 +866,19 @@ const workImages=work=>{
  const media=work.mediaType!='video'&&typeof work.media=='string'&&work.media?work.media:'';
  return [...new Set([...images,primary,media].filter(Boolean))]
 };
-const hiddenSubs=()=>store.get('hiddenSubs',[]);
-const userSubcategories=()=>store.get('userSubcategories',{});
-const customSubcats=id=>{const items=userSubcategories()[id];return Array.isArray(items)?items:[]};
-const normalizeSubcategoryName=name=>String(name==null?'':name).trim().replace(/\s+/g,' ').toLowerCase();
+const hiddenSubs=()=>sharedSubcategorySettings?sharedSubcategorySettings.hiddenSubs:store.get('hiddenSubs',[]);
+const userSubcategories=()=>sharedSubcategorySettings?sharedSubcategorySettings.userSubcategories:store.get('userSubcategories',{});
+const customSubcats=id=>{const items=userSubcategories()[id];return Array.isArray(items)?items.filter(name=>!isRetiredSubcategory(id,name)):[]};
+const WORK_SUBCATEGORY_ALIASES={
+ water:{'3d design pop-out':['manipulation art'],'3d design pop out':['manipulation art'],'3d design-pop out':['manipulation art'],'3d design art':['manipulation art']},
+ poster:{'manual design':['manual design','manual posters','manual designs'],'manual designs':['manual design','manual posters','manual designs'],'manual posters':['manual design','manual posters','manual designs']}
+};
+function resolveWorkSubcategory(categoryId,subcategory,names){
+ const normalized=normalizeSubcategoryName(subcategory),direct=names.find(name=>normalizeSubcategoryName(name)==normalized);
+ if(direct)return direct;
+ const aliases=WORK_SUBCATEGORY_ALIASES[categoryId]?.[normalized]||[normalized];
+ return aliases.map(alias=>names.find(name=>normalizeSubcategoryName(name)==alias)).find(Boolean)||null
+}
 function subcategoryIsHidden(categoryId,name){
  const normalized=normalizeSubcategoryName(name);
  return hiddenSubs().some(value=>{
@@ -842,7 +890,7 @@ function activeSubcategoryNames(categoryId,names){
  const seen=new Set();
  return names.filter(name=>{
   const normalized=normalizeSubcategoryName(name);
-  if(!normalized||seen.has(normalized)||subcategoryIsHidden(categoryId,name))return false;
+  if(!normalized||isRetiredSubcategory(categoryId,name)||seen.has(normalized)||subcategoryIsHidden(categoryId,name))return false;
   seen.add(normalized);
   return true
  })
@@ -898,7 +946,7 @@ let cp=0,comicSub='Love at First Side';
 const DEFAULT_PIN='Santhosh@2026';
 const pin=async()=>{const p=store.get('pin',DEFAULT_PIN),v=await dlg({title:'Owner passcode',msg:'Enter your passcode to continue.',input:'Passcode',ok:'Unlock',cancel:true});if(v===p)return true;if(v!==null)toast('Wrong passcode');return false};
 async function editBio(){if(!await auth())return;show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ PROFILE EDITOR</span><h2 class="sg">Edit Introduction</h2><p class="mu">Update the introduction shown below your name.</p><label for="bioEditor">INTRODUCTION *</label><textarea id="bioEditor">${E($('#about').textContent)}</textarea><div class="ar" style="justify-content:flex-end"><button class="btn o" id="cancelBio" style="padding:12px 24px;font-size:16px">Cancel</button><button class="btn" id="saveBio" style="padding:12px 24px;font-size:16px">Save Introduction</button></div></div>`,'cs');$('#saveBio').onclick=()=>{const bio=$('#bioEditor').value.trim();if(!bio)return toast('Introduction cannot be empty');$('#about').textContent=bio;store.set('introBio',bio);toast('Introduction updated');cl()};$('#cancelBio').onclick=cl}
-async function editContactEmail(){if(!await auth())return;show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ CONTACT EDITOR</span><h2 class="sg">Edit Direct Line</h2><p class="mu">Set the email displayed in the contact section.</p><label for="contactEmailEditor">EMAIL ADDRESS *</label><input id="contactEmailEditor" type="email" required maxlength="254" value="${E($('#mail').textContent)}" placeholder="you@example.com"><div class="ar" style="justify-content:flex-end"><button class="btn o" id="cancelContactEmail" style="padding:12px 24px;font-size:16px">Cancel</button><button class="btn" id="saveContactEmail" style="padding:12px 24px;font-size:16px">Save Email</button></div></div>`,'cs');$('#saveContactEmail').onclick=()=>{const input=$('#contactEmailEditor'),email=input.value.trim();if(!input.checkValidity()||!email)return toast('Enter a valid email address');$('#mail').textContent=email;store.set('contactEmail',email);toast('Direct-line email updated');cl()};$('#cancelContactEmail').onclick=cl}
+async function editContactEmail(){if(!await auth())return;show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ CONTACT EDITOR</span><h2 class="sg">Edit Direct Line</h2><p class="mu">Set the email displayed in the contact section.</p><label for="contactEmailEditor">EMAIL ADDRESS *</label><input id="contactEmailEditor" type="email" required maxlength="254" value="${E($('#mail').textContent)}" placeholder="you@example.com"><div class="ar" style="justify-content:flex-end"><button class="btn o" id="cancelContactEmail" style="padding:12px 24px;font-size:16px">Cancel</button><button class="btn" id="saveContactEmail" style="padding:12px 24px;font-size:14px">Save for all visitors</button></div></div>`,'cs');$('#saveContactEmail').onclick=async()=>{const input=$('#contactEmailEditor'),email=input.value.trim(),button=$('#saveContactEmail');if(!input.checkValidity()||!email)return toast('Enter a valid email address');button.disabled=true;try{await persistPublishedContactEmail(email);$('#mail').textContent=email;toast('Direct-line email saved for all visitors',5000);cl()}catch(error){console.error('Could not publish the direct-line email.',error);toast(error.message||'Could not save the direct-line email.',5000)}finally{button.disabled=false}};$('#cancelContactEmail').onclick=cl}
 async function editCreativePractice(){if(!await auth())return;show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ PRACTICE EDITOR</span><h2 class="sg">Edit Creative Practice</h2><p class="mu">Update the text shown in the Creative Practice section.</p><label for="practiceIntroEditor">INTRODUCTION *</label><textarea id="practiceIntroEditor">${E($('#practiceIntro').textContent)}</textarea><label for="practiceDetailsEditor">PRACTICE DETAILS *</label><textarea id="practiceDetailsEditor">${E($('#practiceDetails').textContent)}</textarea><label for="practiceProductsEditor">PRODUCT CONCEPTS *</label><textarea id="practiceProductsEditor">${E($('#practiceProducts').textContent)}</textarea><div class="ar" style="justify-content:flex-end"><button class="btn o" id="cancelCreativePractice" style="padding:12px 24px;font-size:16px">Cancel</button><button class="btn" id="saveCreativePractice" style="padding:12px 24px;font-size:16px">Save Changes</button></div></div>`,'cs');$('#saveCreativePractice').onclick=()=>{const practice={intro:$('#practiceIntroEditor').value.trim(),details:$('#practiceDetailsEditor').value.trim(),products:$('#practiceProductsEditor').value.trim()};if(Object.values(practice).some(value=>!value))return toast('All Creative Practice fields are required');$('#practiceIntro').textContent=practice.intro;$('#practiceDetails').textContent=practice.details;$('#practiceProducts').textContent=practice.products;store.set('creativePractice',practice);toast('Creative Practice updated');cl()};$('#cancelCreativePractice').onclick=cl}
 function caseStudyTagline(id){const saved=store.get('caseStudyTaglines',{});if(saved&&typeof saved==='object'&&typeof saved[id]==='string')return saved[id];if(id=='ai')return 'Smart dust bin, rain-friendly bag, street-food cart, solar light.';const category=SK.find(s=>s.id==id);return category?category.d:''}
 function caseStudyDetails(id){const saved=store.get('caseStudyDetails',{});const category=SK.find(s=>s.id==id),defaultName=id=='ai'?'Product Ideas through AI':category?category.n:'Creative Practice',fallbackNumber=id=='ai'?9:SK.findIndex(s=>s.id==id)+2;const value=saved&&typeof saved==='object'?saved[id]:null;const discipline=category?category.t.split('· ')[1]||category.n:'Creative Discipline';return {name:value&&typeof value.name=='string'&&value.name.trim()?value.name:defaultName,number:value&&Number.isInteger(Number(value.number))&&Number(value.number)>0?Number(value.number):fallbackNumber,timeline:value&&typeof value.timeline=='string'&&value.timeline.trim()?value.timeline:'2025 — 2026',role:value&&typeof value.role=='string'&&value.role.trim()?value.role:(category?category.r:'Creative Professional'),discipline:value&&typeof value.discipline=='string'&&value.discipline.trim()?value.discipline:discipline}}
@@ -923,7 +971,7 @@ async function editSubProjects(id){
  show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ SUB-PROJECT EDITOR</span><h2 class="sg">Edit Sub-Projects</h2><p class="mu">Enter sub-project names separated by commas.</p><label for="subProjectNames">SUB-PROJECT NAMES *</label><textarea id="subProjectNames" style="height:150px">${E(names.join(', '))}</textarea><div class="ar" style="justify-content:flex-end"><button class="btn o" id="cancelSubProjects" style="padding:12px 24px;font-size:16px">Cancel</button><button class="btn" id="saveSubProjects" style="padding:12px 24px;font-size:16px">Save Sub-Projects</button></div></div>`,'cs');
  const render=()=>id=='comic'?comic():openSkill(id);
  $('#cancelSubProjects').onclick=render;
- $('#saveSubProjects').onclick=()=>{const inputNames=$('#subProjectNames').value.split(',').map(name=>name.trim()).filter(Boolean),names=inputNames.filter((name,i)=>inputNames.findIndex(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name))==i);if(!names.length)return toast('Enter at least one sub-project');const all=userSubcategories(),baseNames=[...category.it,...category.ch].filter((name,i,names)=>names.findIndex(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name))==i),custom=names.filter(name=>!baseNames.some(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name)));all[id]=custom;store.set('userSubcategories',all);const hidden=hiddenSubs().filter(key=>{const value=String(key),separator=value.indexOf(':');return separator<0||value.slice(0,separator)!=id});baseNames.forEach(name=>{if(!names.some(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name)))hidden.push(`${id}:${name}`)});store.set('hiddenSubs',hidden);buildGrid();refresh();toast('Sub-projects updated');render()};
+ $('#saveSubProjects').onclick=async()=>{const inputNames=$('#subProjectNames').value.split(',').map(name=>name.trim()).filter(Boolean),names=inputNames.filter((name,i)=>inputNames.findIndex(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name))==i);if(!names.length)return toast('Enter at least one sub-project');if(names.some(name=>isRetiredSubcategory(id,name)))return toast('One or more removed subcategories cannot be restored');const all={...userSubcategories()},baseNames=[...category.it,...category.ch].filter((name,i,names)=>names.findIndex(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name))==i),custom=names.filter(name=>!baseNames.some(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name)));all[id]=custom;const hidden=hiddenSubs().filter(key=>{const value=String(key),separator=value.indexOf(':');return separator<0||value.slice(0,separator)!=id});baseNames.forEach(name=>{if(!names.some(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(name)))hidden.push(`${id}:${name}`)});try{await persistSubcategorySettings({userSubcategories:all,hiddenSubs:hidden})}catch(error){return toast(error.message,5000)}buildGrid();refresh();toast('Sub-projects updated');render()};
  $('#subProjectNames').focus();
 }
 async function editCaseStudy(id){if(!await auth())return;const category=SK.find(s=>s.id==id);if(!category)return toast('Case study not found');const current=caseStudyDetails(id);show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ CASE STUDY EDITOR</span><h2 class="sg">Edit Case Study</h2><p class="mu">Change the project identity and case-study details.</p><label for="caseStudyName">PROJECT NAME *</label><input id="caseStudyName" maxlength="80" value="${E(current.name)}"><label for="caseStudyNumber">CASE STUDY NUMBER *</label><input id="caseStudyNumber" type="number" min="1" max="999" step="1" value="${current.number}"><label for="caseStudyTimeline">TIMELINE *</label><input id="caseStudyTimeline" maxlength="80" value="${E(current.timeline)}"><label for="caseStudyRole">ROLE *</label><input id="caseStudyRole" maxlength="100" value="${E(current.role)}"><label for="caseStudyDiscipline">DISCIPLINE *</label><input id="caseStudyDiscipline" maxlength="100" value="${E(current.discipline)}"><div class="ar" style="justify-content:flex-end"><button class="btn o" id="cancelCaseStudy" style="padding:12px 24px;font-size:16px">Cancel</button><button class="btn" id="saveCaseStudy" style="padding:12px 24px;font-size:16px">Save Changes</button></div></div>`,'cs');const render=()=>id=='comic'?comic():openSkill(id);$('#cancelCaseStudy').onclick=render;$('#saveCaseStudy').onclick=()=>{const name=$('#caseStudyName').value.trim(),number=Number($('#caseStudyNumber').value),timeline=$('#caseStudyTimeline').value.trim(),role=$('#caseStudyRole').value.trim(),discipline=$('#caseStudyDiscipline').value.trim();if(!name)return toast('Project name cannot be empty');if(!Number.isInteger(number)||number<1)return toast('Enter a valid case-study number');if(!timeline||!role||!discipline)return toast('Timeline, role, and discipline are required');const saved=store.get('caseStudyDetails',{}),details=saved&&typeof saved==='object'&&!Array.isArray(saved)?{...saved}:{};details[id]={name,number,timeline,role,discipline};store.set('caseStudyDetails',details);buildGrid();buildUni();buildRing();buildStrip();refresh();toast('Case study updated');render()}}
@@ -1201,7 +1249,7 @@ function openSkill(id){
  curId=id;L=[];
  const k=SK.findIndex(x=>x.id==id),s=SK[k],all=works().map((w,i)=>({...w,i})).filter(w=>w.cat==id);
  const visibleSubcats=activeSubcategoryNames(id,[...s.it,...customSubcats(id)]);
- const hero=all.find(w=>w.banner&&w.img)||null,custom=all.filter(w=>!visibleSubcats.includes(w.sub));
+ const hero=all.find(w=>w.banner&&w.img)||null,custom=all.filter(w=>!resolveWorkSubcategory(id,w.sub,visibleSubcats));
  const disc=s.t.split('· ')[1]||s.n;
  const identity=caseStudyDetails(id),title=identity.name;
  const sub=caseStudyTagline(id);
@@ -1209,7 +1257,7 @@ function openSkill(id){
   let h=`<div class="hero2 has-banner" style="--banner-ratio:${bannerRatio}"><button type="button" class="hero-banner" style="--banner-x:${bannerX}%;--banner-y:${bannerY}%;--banner-shift:${(50-bannerX)*.09}%;--banner-zoom:${bannerZoom/100}" aria-label="View works" onclick="scrollToWorks()"><img src="${E(heroImage)}" alt="${E(hero?hero.title:title+' cover')}"></button><button type="button" class="banner-works" onclick="scrollToWorks()">View Works ↓</button><button type="button" class="case-study-edit owner-only" title="Edit case study details" aria-label="Edit case study details" onclick="editCaseStudy(${J(id)})">✎</button><span class="cs-b">▭ CASE STUDY ${String(identity.number).padStart(2,'0')}</span><div class="hero-copy"><small class="lv">${E(identity.discipline.toUpperCase())}</small><h2 class="sg">${title}</h2><p>${E(sub)}</p>${hero?`<div class="banner-work-meta"><strong>${E(hero.title)}</strong>${hero.tools?`<small>Tools / Tech: ${E(hero.tools)}</small><div class="tool-badges">${toolBadges(hero.tools)}</div>`:''}</div>`:''}</div></div>
  <div class="meta"><div><small>TIMELINE</small><b>${E(identity.timeline)}</b></div><div><small>ROLE</small><b>${E(identity.role)}</b></div><div><small>DISCIPLINE</small><b>${E(identity.discipline)}</b></div><div><small>SUB-PROJECTS</small><b>${visibleSubcats.length+custom.length}</b></div></div>
  <div class="csb" id="worklist"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h3 class="sg" style="font-size:30px">Works</h3><button type="button" class="dashboard-btn owner-only" title="Open project dashboard" aria-label="Open project dashboard" onclick="openProjectDashboard(${J(id)})">⚙</button></div><div class="tiles">`;
- visibleSubcats.forEach((t,i)=>{const matches=all.filter(w=>w.sub==t);
+ visibleSubcats.forEach((t,i)=>{const matches=all.filter(w=>resolveWorkSubcategory(id,w.sub,visibleSubcats)==t);
   h+=`<div class="subgroup"><div class="subgroup-head"><h4>${E(t)}</h4><div class="subgroup-actions"><button class="btn o owner-only" onclick="openAdd(${J(id)},${J(t)},${J(t)})">+ Add Work</button><button class="btn o owner-only" onclick="editSubcategory(${J(id)},${J(t)})">Edit Subcategory</button><button class="btn o owner-only" onclick="delSub(${J(id)},${J(t)})">Delete Subcategory</button></div></div><div class="subworks">`;
   if(!matches.length)h+='<p class="subwork-empty">No work added yet.</p>';
   matches.forEach((w,j)=>{const workImage=workImages(w)[0]||'';const bg=w.mediaType=='video'&&w.media?'':workImage?`url('${workImage}') center/cover`:G[(i+j)%6];
@@ -1226,19 +1274,26 @@ async function addSubcategory(cat){
  const category=SK.find(s=>s.id==cat);
  if(!category)return toast('Discipline not found');
  show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ SUBCATEGORY TOOL</span><h2 class="sg">Add Subcategory</h2><p class="mu">Create a new works group under ${E(category.n)}.</p><label>SUBCATEGORY NAME *</label><input id="newSubcategory" maxlength="60" placeholder="e.g. Experimental Portraits"><button class="btn" style="margin-top:24px;width:100%" id="saveSubcategory">Add Subcategory</button></div>`,'cs');
- $('#saveSubcategory').onclick=()=>{const name=$('#newSubcategory').value.trim(),normalized=normalizeSubcategoryName(name);if(!normalized)return toast('Enter a subcategory name');const all=userSubcategories(),items=customSubcats(cat).slice(),hidden=hiddenSubs();if(activeSubcategoryNames(cat,[...category.it,...category.ch,...items]).some(value=>normalizeSubcategoryName(value)==normalized))return toast('This subcategory already exists');const baseMatch=[...category.it,...category.ch].find(value=>normalizeSubcategoryName(value)==normalized),customIndex=items.findIndex(value=>normalizeSubcategoryName(value)==normalized);let addedName=name;if(baseMatch){addedName=baseMatch;all[cat]=items.filter(value=>normalizeSubcategoryName(value)!=normalized)}else if(customIndex>=0){addedName=items[customIndex]}else items.push(name);if(!baseMatch)all[cat]=items;store.set('userSubcategories',all);store.set('hiddenSubs',clearSubcategoryHidden(cat,addedName,hidden));if(cat=='comic'){comicSub=addedName;cp=0}buildGrid();toast('Subcategory added');openSkill(cat)}
+ $('#saveSubcategory').onclick=async()=>{const name=$('#newSubcategory').value.trim(),normalized=normalizeSubcategoryName(name);if(!normalized)return toast('Enter a subcategory name');if(isRetiredSubcategory(cat,name))return toast('This subcategory has been removed and cannot be re-added');const all={...userSubcategories()},items=customSubcats(cat).slice(),hidden=hiddenSubs();if(activeSubcategoryNames(cat,[...category.it,...category.ch,...items]).some(value=>normalizeSubcategoryName(value)==normalized))return toast('This subcategory already exists');const baseMatch=[...category.it,...category.ch].find(value=>normalizeSubcategoryName(value)==normalized),customIndex=items.findIndex(value=>normalizeSubcategoryName(value)==normalized);let addedName=name;if(baseMatch){addedName=baseMatch;all[cat]=items.filter(value=>normalizeSubcategoryName(value)!=normalized)}else if(customIndex>=0){addedName=items[customIndex]}else items.push(name);if(!baseMatch)all[cat]=items;const nextHidden=clearSubcategoryHidden(cat,addedName,hidden);try{await persistSubcategorySettings({userSubcategories:all,hiddenSubs:nextHidden})}catch(error){return toast(error.message,5000)}if(cat=='comic'){comicSub=addedName;cp=0}buildGrid();toast('Subcategory added');openSkill(cat)}
 }
 async function editSubcategory(cat,oldName){
  if(!await auth())return;
  const category=SK.find(s=>s.id==cat);
  if(!category)return toast('Discipline not found');
  show(`<div class="addf"><span class="cs-b" style="position:static;display:inline-flex">⊕ SUBCATEGORY TOOL</span><h2 class="sg">Edit Subcategory</h2><p class="mu">Renaming this group keeps its saved works attached.</p><label>SUBCATEGORY NAME *</label><input id="editSubcategoryName" maxlength="60" value="${E(oldName)}"><button class="btn" style="margin-top:24px;width:100%" id="saveSubcategoryName">Save Name</button></div>`,'cs');
- $('#saveSubcategoryName').onclick=async()=>{const name=$('#editSubcategoryName').value.trim(),normalized=normalizeSubcategoryName(name),oldNormalized=normalizeSubcategoryName(oldName);if(!normalized)return toast('Enter a subcategory name');const names=activeSubcategoryNames(cat,[...category.it,...category.ch,...customSubcats(cat)]),matches=names.filter(value=>normalizeSubcategoryName(value)==normalized);if(matches.length>(normalized==oldNormalized?1:0))return toast('This subcategory already exists');if(normalized==oldNormalized){openSkill(cat);return}
-  const all=userSubcategories(),items=customSubcats(cat).slice(),customIndex=items.findIndex(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(oldName)),hidden=clearSubcategoryHidden(cat,oldName);
+ $('#saveSubcategoryName').onclick=async()=>{const name=$('#editSubcategoryName').value.trim(),normalized=normalizeSubcategoryName(name),oldNormalized=normalizeSubcategoryName(oldName);if(!normalized)return toast('Enter a subcategory name');if(isRetiredSubcategory(cat,name))return toast('This subcategory has been removed and cannot be re-added');const names=activeSubcategoryNames(cat,[...category.it,...category.ch,...customSubcats(cat)]),matches=names.filter(value=>normalizeSubcategoryName(value)==normalized);if(matches.length>(normalized==oldNormalized?1:0))return toast('This subcategory already exists');if(normalized==oldNormalized){openSkill(cat);return}
+  const all={...userSubcategories()},items=customSubcats(cat).slice(),customIndex=items.findIndex(value=>normalizeSubcategoryName(value)==normalizeSubcategoryName(oldName)),hidden=clearSubcategoryHidden(cat,oldName),previousWorks=works().slice();
   if(customIndex>=0)items[customIndex]=name;else{hidden.push(`${cat}:${oldName}`);items.push(name)}
-  all[cat]=items;const updatedWorks=works().map(w=>w.cat==cat&&normalizeSubcategoryName(w.sub)==normalizeSubcategoryName(oldName)?{...w,sub:name}:w);if(cat=='comic'&&normalizeSubcategoryName(comicSub)==normalizeSubcategoryName(oldName))comicSub=name;
-  try{await saveWorks(updatedWorks)}catch(error){return toast(error.message)}
-  store.set('userSubcategories',all);store.set('hiddenSubs',hidden);buildGrid();refresh();notifyWorkSave('Subcategory renamed');openSkill(cat)}
+  all[cat]=items;const updatedWorks=previousWorks.map(w=>w.cat==cat&&normalizeSubcategoryName(w.sub)==normalizeSubcategoryName(oldName)?{...w,sub:name}:w);
+  try{await saveWorks(updatedWorks)}catch(error){return toast(error.message,5000)}
+  try{await persistSubcategorySettings({userSubcategories:all,hiddenSubs:hidden})}
+  catch(error){
+   try{await saveWorks(previousWorks)}
+   catch(rollbackError){console.error('Could not roll back renamed works after the subcategory update failed.',rollbackError);return toast(`${error.message} The renamed works may still be published; rollback failed: ${rollbackError.message}`,7000)}
+   return toast(error.message,5000)
+  }
+  if(cat=='comic'&&normalizeSubcategoryName(comicSub)==oldNormalized)comicSub=name;
+  buildGrid();refresh();notifyWorkSave('Subcategory renamed');openSkill(cat)}
 }
 async function delSub(cat,sub){
  if(!await auth())return;
@@ -1246,10 +1301,12 @@ async function delSub(cat,sub){
  if(!category)return toast('Discipline not found');
  if(subcategoryIsHidden(cat,sub))return;
  if(!await dlg({title:'Delete this subcategory?',msg:`"${sub}" will be removed. Projects under it will be kept and shown as regular projects.`,ok:'Delete',cancel:true}))return;
- const normalized=normalizeSubcategoryName(sub),baseMatch=[...category.it,...category.ch].find(value=>normalizeSubcategoryName(value)==normalized),all=userSubcategories(),items=customSubcats(cat).filter(value=>normalizeSubcategoryName(value)!=normalized);all[cat]=items;store.set('userSubcategories',all);
- let hidden=clearSubcategoryHidden(cat,sub);
+ const normalized=normalizeSubcategoryName(sub),baseMatch=[...category.it,...category.ch].find(value=>normalizeSubcategoryName(value)==normalized),all={...userSubcategories()},items=customSubcats(cat).filter(value=>normalizeSubcategoryName(value)!=normalized);all[cat]=items;
+ const hidden=clearSubcategoryHidden(cat,sub);
  if(baseMatch)hidden.push(`${cat}:${baseMatch}`);
- store.set('hiddenSubs',hidden);if(cat=='comic'&&normalizeSubcategoryName(comicSub)==normalized){comicSub='Love at First Side';cp=0}buildGrid();toast('Subcategory removed; projects kept');openSkill(cat)
+ try{await persistSubcategorySettings({userSubcategories:all,hiddenSubs:hidden})}catch(error){return toast(error.message,5000)}
+ if(cat=='comic'&&normalizeSubcategoryName(comicSub)==normalized){comicSub='Love at First Side';cp=0}
+ buildGrid();toast('Subcategory removed; projects kept');openSkill(cat)
 }
 async function delCaseStudyWorks(cat){
  if(!await auth())return;
