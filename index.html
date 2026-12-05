@@ -129,6 +129,14 @@ html.owner-session .owner-entry{display:none!important}
 .pg{width:min(420px,100%);min-height:320px;margin:24px auto;border-radius:20px;border:1px solid var(--ln);display:grid;place-items:center;text-align:center;padding:30px;font:700 26px 'Space Grotesk'}
 .pg-img{display:block;width:auto;height:auto;max-width:min(100%,860px);max-height:70vh;object-fit:contain;margin:24px auto;border-radius:20px;border:1px solid var(--ln)}
 .msg{border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:14px}
+.inbox-toolbar,.inbox-message-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.inbox-title-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.inbox-title-row .big{font-size:clamp(30px,5vw,44px)}
+.inbox-toolbar{margin:18px 0}
+.inbox-select-label,.inbox-message-select{display:flex;align-items:center;gap:9px;margin:0;letter-spacing:normal}
+.inbox-select{width:20px;height:20px;flex:0 0 20px;padding:0;accent-color:var(--gold)}
+.inbox-message-head{justify-content:flex-start}
+.inbox-message-head b{font:700 18px 'Space Grotesk'}
 #menu{position:fixed;top:92px;right:3vw;z-index:55;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:14px;display:none;min-width:240px}
 #menu.on{display:block}#menu a,#menu button{display:block;width:100%;text-align:left;padding:12px 16px;color:var(--tx);text-decoration:none;background:none;border:0;font:600 18px Outfit;cursor:pointer;border-radius:10px}
 #menu a:hover,#menu button:hover{background:#2a2c4c}
@@ -368,10 +376,10 @@ html.owner-session .owner-entry{display:none!important}
 
 <section id="contact">
  <div class="eb">Get in touch</div><h2 class="big" style="text-align:center">Let’s Create Together</h2>
- <p style="text-align:center;color:var(--mu);max-width:760px;margin:16px auto">For a commission, a collaboration, or a question about the work — send a note. Every message is stored live in the owner inbox on this device.</p>
+ <p style="text-align:center;color:var(--mu);max-width:760px;margin:16px auto">For a commission, a collaboration, or a question about the work — send a note. Messages are stored securely in the owner's shared inbox.</p>
  <div class="two">
-  <div class="box"><label>NAME</label><input id="cn" placeholder="Your name"><label>EMAIL</label><input id="ce" type="email" placeholder="you@studio.com"><label>MESSAGE</label><textarea id="cm" placeholder="Tell me about the project..."></textarea>
-   <button class="btn" style="width:100%;margin-top:24px" id="send">➤ Send Message</button>
+  <div class="box"><label for="cn">NAME</label><input id="cn" placeholder="Your name" autocomplete="name" maxlength="120" required><label for="ce">EMAIL</label><input id="ce" type="email" placeholder="you@studio.com" autocomplete="email" maxlength="254" required><label for="cm">MESSAGE</label><textarea id="cm" placeholder="Tell me about the project..." maxlength="5000" required></textarea>
+   <button type="button" class="btn" style="width:100%;margin-top:24px" id="send">➤ Send Message</button>
    <p class="owner-only" style="text-align:right;margin-top:18px"><a href="#" onclick="openInbox();return false" style="color:var(--mu);letter-spacing:.1em;font-size:15px">OPEN INBOX</a></p></div>
   <div><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h3 style="font-size:28px">✉ Direct line</h3><button class="btn o owner-only" style="padding:8px 14px;font-size:14px" onclick="editContactEmail()">✎ Edit Email</button></div><p style="color:var(--gold);font-size:24px;margin:18px 0" id="mail">genzzyeffx29@gmail.com</p><button class="btn o" style="padding:10px 22px;font-size:16px" onclick="copyMail()">Copy</button><p style="color:var(--mu);margin-top:20px">⌖ Available worldwide · Remote collaborations welcome</p></div>
    <h3 style="font-size:32px;margin:40px 0 18px">Digital Profiles</h3>
@@ -991,21 +999,82 @@ async function changePin(){
 }
 
 $('#send').onclick = async () => {
-  const n = $('#cn').value.trim(),
-        e = $('#ce').value.trim(),
-        m = $('#cm').value.trim();
-  if (!n || !e || !m) return toast("Please fill name, email and message.");
-
-  const { error } = await supabaseClient
-    .from('messages')
-    .insert([{ name: n, email: e, message: m }]);
-
-  if (error) return toast("Failed: " + error.message);
-
-  $('#cn').value = ''; $('#ce').value = ''; $('#cm').value = '';
-  toast("Message sent!");
+ const nameInput=$('#cn'),emailInput=$('#ce'),messageInput=$('#cm'),button=$('#send');
+ const name=nameInput.value.trim(),email=emailInput.value.trim(),message=messageInput.value.trim();
+ if(!name||!email||!message)return toast('Please fill name, email and message.');
+ if(!emailInput.checkValidity())return emailInput.reportValidity();
+ if(!supabaseClient)return toast('Message sending is unavailable because Supabase is not connected.',5000);
+ button.disabled=true;button.textContent='Sending…';
+ try{
+  const {error}=await supabaseClient.from('messages').insert([{name,email,message}]);
+  if(error)throw error;
+  nameInput.value='';emailInput.value='';messageInput.value='';
+  toast('Message sent!');
+ }catch(error){
+  console.error('Could not send the contact message.',error);
+  const detail=error&&error.code==='PGRST205'?'Supabase cannot find public.messages in its schema cache. Run the messages setup in supabase-setup.sql.':error.message||'Please try again later.';
+  toast(`Could not send message: ${detail}`,7000);
+ }finally{
+  button.disabled=false;button.textContent='➤ Send Message';
+ }
 };
-async function openInbox(){$('#menu').classList.remove('on');if(!await auth())return;const a=store.get('inbox',[]);show(`<h2 class="big" style="font-size:44px">Owner Inbox</h2><p style="margin:10px 0 18px"><button class="btn o owner-only" style="padding:10px 22px;font-size:16px" onclick="changePin()">🔑 Change passcode</button></p>${a.length?a.map(m=>`<div class="msg"><b>${E(m.n)}</b> · ${E(m.e)}<br><small style="color:var(--mu)">${E(m.t)}</small><p>${E(m.m)}</p></div>`).join(''):'<p style="color:var(--mu)">No messages yet.</p>'}`)}
+function renderInbox(messages){
+ const messageCards=messages.map(message=>{
+  const date=new Date(message.created_at),sentAt=Number.isNaN(date.getTime())?'':date.toLocaleString();
+  return `<article class="msg"><div class="inbox-message-head"><label class="inbox-message-select"><input class="inbox-select" type="checkbox" value="${E(message.id)}" aria-label="Select message from ${E(message.name)}"><span>Select</span></label><b>${E(message.name)}</b></div><p>${E(message.email)}</p><small style="color:var(--mu)">${E(sentAt)}</small><p>${E(message.message)}</p></article>`
+ }).join('');
+ show(`<div class="inbox-title-row"><h2 class="big">Owner Inbox - ${messages.length} Messages</h2><button type="button" class="btn o" id="refreshInbox" style="padding:10px 18px;font-size:15px">Refresh</button></div><p style="margin:10px 0 18px"><button class="btn o owner-only" style="padding:10px 22px;font-size:16px" onclick="changePin()">🔑 Change passcode</button></p>${messages.length?`<div class="inbox-toolbar"><label class="inbox-select-label"><input class="inbox-select" id="inboxSelectAll" type="checkbox"><span>Select all</span></label><button type="button" class="btn o" id="deleteSelectedMessages" disabled style="padding:10px 18px;font-size:15px">Delete selected (0)</button></div><div id="inboxMessages">${messageCards}</div>`:'<p style="color:var(--mu)">No messages yet</p>'}`);
+ $('#refreshInbox').onclick=()=>openInbox();
+ if(!messages.length)return;
+ const checkboxes=$$('#inboxMessages .inbox-select'),selectAll=$('#inboxSelectAll'),deleteButton=$('#deleteSelectedMessages');
+ const updateSelection=()=>{
+  const selected=checkboxes.filter(input=>input.checked).length;
+  selectAll.checked=selected===checkboxes.length;
+  selectAll.indeterminate=selected>0&&selected<checkboxes.length;
+  deleteButton.disabled=selected===0;
+  deleteButton.textContent=`Delete selected (${selected})`;
+ };
+ selectAll.onchange=()=>{checkboxes.forEach(input=>{input.checked=selectAll.checked});updateSelection()};
+ checkboxes.forEach(input=>input.onchange=updateSelection);
+ deleteButton.onclick=async()=>{
+  const ids=checkboxes.filter(input=>input.checked).map(input=>input.value);
+  if(!ids.length)return;
+  if(!await dlg({title:'Delete selected messages?',msg:`Delete ${ids.length} selected message${ids.length===1?'':'s'}? This cannot be undone.`,ok:'Delete',cancel:true}))return;
+  deleteButton.disabled=true;
+  try{
+   const {error}=await supabaseClient.from('messages').delete().in('id',ids);
+   if(error)throw error;
+   toast(`${ids.length} message${ids.length===1?'':'s'} deleted`);
+   await openInbox();
+  }catch(error){
+   console.error('Could not delete the selected contact messages.',error);
+   const detail=error&&error.code==='PGRST205'?'Supabase cannot find public.messages in its schema cache. Run the messages setup in supabase-setup.sql.':error.message||'Please try again.';
+   toast(`Could not delete messages: ${detail}`,7000);
+   deleteButton.disabled=false;
+  }
+ };
+}
+let inboxLoading=false;
+async function openInbox(){
+ $('#menu').classList.remove('on');
+ if(inboxLoading)return;
+ if(!await auth())return;
+ if(!supabaseClient)return toast('The shared inbox requires a Supabase connection.',5000);
+ inboxLoading=true;
+ show('<div class="inbox-title-row"><h2 class="big">Owner Inbox</h2></div><p class="mu">Loading messages…</p>');
+ try{
+  const {data,error}=await supabaseClient.from('messages').select('id,name,email,message,created_at').order('created_at',{ascending:false});
+  if(error)throw error;
+  renderInbox(Array.isArray(data)?data:[]);
+ }catch(error){
+  console.error('Could not load the owner inbox.',error);
+  const detail=error&&error.code==='PGRST205'?'The public.messages table is missing from Supabase’s schema cache. Run the messages setup in supabase-setup.sql.':error.message||'Please try again.';
+  show(`<div class="inbox-title-row"><h2 class="big">Owner Inbox</h2><button type="button" class="btn o" style="padding:10px 18px;font-size:15px" onclick="openInbox()">Refresh</button></div><p class="mu">Could not load messages: ${E(detail)}</p>`);
+  toast(`Could not load inbox: ${detail}`,7000);
+ }finally{
+  inboxLoading=false;
+ }
+}
 function openAI(){
  show(`<h2 class="big" style="font-size:44px">AI Curator</h2><p style="color:var(--mu)">Ask about projects, subcategories, contact, or start a portfolio tour.</p><div class="ch" id="ch"><p>Hi! I can guide you through the portfolio. Try “show photography”, “open comic writer”, or “contact”.</p></div><div class="chips"><b role="button" tabindex="0" onclick="askCuratorSuggestion('show projects')">Show Projects</b><b role="button" tabindex="0" onclick="askCuratorSuggestion('contact')">Contact</b><b role="button" tabindex="0" onclick="askCuratorSuggestion('start tour')">Auto Tour</b></div><form id="curatorForm"><input id="q" placeholder="Ask the curator..." autocomplete="off"><button type="submit" class="btn" style="margin-top:14px" id="qs">Ask</button></form>`,'cs');
  $('#q').focus();
